@@ -38,6 +38,8 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <PackagePath>\</PackagePath>
       <Pack>True</Pack>
+      <!-- Prevent dependencies' README files from conflicting. -->
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </None>
   </ItemGroup>
 

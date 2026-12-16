@@ -7,6 +7,13 @@
       <param name="Configuration" value="Release" spec="select label='Build mode' data_1='Release' data_2='Debug'" />
       <param name="SourceBranch" value="%teamcity.build.branch%" spec="text label='Semantic branch' description='Branch from which semantic tag information will be inferred.'" />
       <param name="MasterBranchSemanticTag" value="" spec="text label='Semantic tag for master'" />
+      <param name="MSBuildVersion"
+       value="MSBuild_17_Windows"
+       spec="select label='MSBuild version'
+             description='Use CrossPlatform if possible, or the newest version which reliably works for all maintained branches otherwise.'
+             data_1='MSBuild_17_Windows'
+             data_2='MSBuild_18_Windows'
+             data_3='CrossPlatform'" />
       <param name="MSBuildSDKVersions" value="4.8 6" spec="text label='SDK versions' description='Space-separated list of .NET SDK versions required.'" />
     </parameters>
     <build-runners>
@@ -153,7 +160,7 @@ Put-Parameter 'system.SemanticTag' $semanticTag;]]></param>
         <parameters>
           <param name="command" value="msbuild" />
           <param name="dotNetCoverage.dotCover.home.path" value="%teamcity.tool.JetBrains.dotCover.CommandLineTools.DEFAULT%" />
-          <param name="msbuild.version" value="MSBuild_17_Windows" />
+          <param name="msbuild.version" value="%MSBuildVersion%" />
           <param name="paths" value="TeamCity.Task.proj" />
           <param name="required.sdk" value="%MSBuildSDKVersions%" />
           <param name="targets" value="BuildAndPackage" />
